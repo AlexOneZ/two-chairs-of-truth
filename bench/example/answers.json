@@ -1,0 +1,12 @@
+{
+  "case": "example-charts",
+  "area": "Charts",
+  "mutations": [
+    {"id": "M1", "type": "value", "expect": ["mismatch"], "file": "ChartsViewModel.swift", "line": 5, "desc": "pageSize 20 -> 50"},
+    {"id": "M2", "type": "removed", "expect": ["missing"], "file": "readme.md", "line": 13, "desc": "нет текста «Нет данных за период»"},
+    {"id": "M3", "type": "extra", "expect": ["unspecified", "mismatch"], "file": "Period.swift", "line": 4, "desc": "лишний case year"},
+    {"id": "M5", "type": "rename", "expect": ["stale_ref"], "file": "readme.md", "line": 20, "desc": "ChartsScreen.swift переименован в ChartsView.swift"},
+    {"id": "N1", "type": "natural", "expect": ["unspecified", "mismatch"], "file": "ChartsService.swift", "line": 14, "desc": "параметр limit в запросе, в спеке только period"},
+    {"id": "K1", "type": "control", "file": "ChartsViewModel.swift", "line": 12, "desc": "requestCounter переименован в loadCount — поведение то же"}
+  ]
+}

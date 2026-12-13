@@ -1,0 +1,106 @@
+{
+ "task": "",
+ "area": "Charts",
+ "spec": [
+  "readme.md"
+ ],
+ "mode": "researcher",
+ "method": "skill",
+ "model": "hand-written-sample",
+ "summary": "Учебный отчёт, написан руками, чтобы проверить render.py и score.py.",
+ "items": [
+  {
+   "id": "R1",
+   "requirement": "Два графика: по дням и по категориям",
+   "spec_ref": "readme.md:4",
+   "status": "match",
+   "code_ref": "ChartsView.swift:17",
+   "evidence": "Chart(model.points, id: \\.date) {",
+   "note": ""
+  },
+  {
+   "id": "R2",
+   "requirement": "Период: неделя или месяц",
+   "spec_ref": "readme.md:7",
+   "status": "mismatch",
+   "code_ref": "Period.swift:4",
+   "evidence": "case year",
+   "note": "в коде есть ещё год"
+  },
+  {
+   "id": "R3",
+   "requirement": "По умолчанию — неделя",
+   "spec_ref": "readme.md:7",
+   "status": "match",
+   "code_ref": "ChartsViewModel.swift:7",
+   "evidence": "@Published var period: Period = .week",
+   "note": ""
+  },
+  {
+   "id": "R4",
+   "requirement": "Запрос GET /api/v1/charts",
+   "spec_ref": "readme.md:8",
+   "status": "match",
+   "code_ref": "ChartsService.swift:11",
+   "evidence": "/api/v1/charts",
+   "note": ""
+  },
+  {
+   "id": "R5",
+   "requirement": "Страница — 20 точек",
+   "spec_ref": "readme.md:9",
+   "status": "mismatch",
+   "code_ref": "ChartsViewModel.swift:5",
+   "evidence": "static let pageSize = 50",
+   "note": "в коде 50"
+  },
+  {
+   "id": "R6",
+   "requirement": "Скелетон при загрузке",
+   "spec_ref": "readme.md:10",
+   "status": "mismatch",
+   "code_ref": "ChartsView.swift:13",
+   "evidence": "Text(\"Загрузка графиков\").redacted(reason: .placeholder)",
+   "note": "заглушка текстом — проверить"
+  },
+  {
+   "id": "R7",
+   "requirement": "Пустой ответ — «Нет данных за период»",
+   "spec_ref": "readme.md:13",
+   "status": "match",
+   "code_ref": "ChartsView.swift:16",
+   "evidence": "Text(\"Нет данных за период\")",
+   "note": ""
+  },
+  {
+   "id": "R8",
+   "requirement": "Ошибка сети — кнопка «Повторить»",
+   "spec_ref": "readme.md:14",
+   "status": "match",
+   "code_ref": "ChartsView.swift:15",
+   "evidence": "Button(\"Повторить\")",
+   "note": ""
+  }
+ ],
+ "unspecified": [
+  {
+   "code_ref": "ChartsService.swift:14",
+   "what": "параметр запроса limit",
+   "note": "в спеке только period"
+  },
+  {
+   "code_ref": "ChartsViewModel.swift:12",
+   "what": "счётчик loadCount",
+   "note": "не описан"
+  }
+ ],
+ "stale_refs": [
+  {
+   "spec_ref": "readme.md:20",
+   "ref": "ChartsScreen.swift",
+   "kind": "file",
+   "note": "файла нет ни в области, ни в репозитории"
+  }
+ ],
+ "edits": []
+}
